@@ -364,6 +364,5 @@ end $$;
 update public.ilanlar set bina_yasi = (case when bina_yasi::int <= 5 then bina_yasi when bina_yasi::int <= 10 then '6-10'
   when bina_yasi::int <= 15 then '11-15' when bina_yasi::int <= 20 then '16-20' when bina_yasi::int <= 25 then '21-25'
   when bina_yasi::int <= 30 then '26-30' else '31 ve üzeri' end) where bina_yasi ~ '^[0-9]+$';
-update public.ilanlar set bina_yasi = '6-10' where bina_yasi = '5-10';
 alter table public.ilanlar drop constraint if exists ilanlar_bina_yasi_aralik;
-alter table public.ilanlar add constraint ilanlar_bina_yasi_aralik check (bina_yasi is null or bina_yasi in ('0','1','2','3','4','5','6-10','11-15','16-20','21-25','26-30','31 ve üzeri'));
+alter table public.ilanlar add constraint ilanlar_bina_yasi_aralik check (bina_yasi is null or bina_yasi in ('0','1','2','3','4','5','5-10','6-10','11-15','16-20','21-25','26-30','31 ve üzeri'));

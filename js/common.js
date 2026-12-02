@@ -95,7 +95,7 @@ if (/type=recovery/.test(location.hash)) {
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/g, '');
   // Bina yaşı sahibinden'deki gibi aralıklarla tutulur ('0', '1'...'5', '6-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri')
-  BE.BINA_YASLARI = ['0', '1', '2', '3', '4', '5', '6-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri'];
+  BE.BINA_YASLARI = ['0', '1', '2', '3', '4', '5', '5-10', '6-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri'];
   BE.yasAralik = (v) => {
     const s = String(v ?? '').trim(); if (!s) return null;
     if (/üzeri/.test(s)) return [parseInt(s, 10) || 31, 999];
