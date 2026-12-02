@@ -94,6 +94,19 @@ if (/type=recovery/.test(location.hash)) {
     .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/g, '');
+  // Bina yaşı sahibinden'deki gibi aralıklarla tutulur ('0', '1'...'4', '5-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri')
+  BE.BINA_YASLARI = ['0', '1', '2', '3', '4', '5-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri'];
+  BE.yasAralik = (v) => {
+    const s = String(v ?? '').trim(); if (!s) return null;
+    if (/üzeri/.test(s)) return [parseInt(s, 10) || 31, 999];
+    const m = s.match(/^(\d+)\s*-\s*(\d+)/); if (m) return [Number(m[1]), Number(m[2])];
+    const n = parseInt(s, 10); return isNaN(n) ? null : [n, n];
+  };
+  BE.yasYazi = (v) => {
+    const s = String(v ?? '').trim(); if (!s) return '';
+    if (s === '0') return 'Sıfır Bina';
+    return /-/.test(s) ? s + ' arası' : s;
+  };
   BE.ilanUrl = (i) => `ilan-${i.id}-${BE.slug(i.baslik)}.html`;
   // Google yorum bağlantısı (ayar yoksa Google Haritalar'da işletmeyi açar)
   BE.yorumLink = (a) => a.google_yorum_linki && /^https:\/\//.test(a.google_yorum_linki)

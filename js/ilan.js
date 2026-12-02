@@ -38,7 +38,7 @@
   const satirlar = [
     ['İlan No', '#' + i.id], ['Yetki Belge No', i.yetki_no], ['İlan Tarihi', BE.tarih(i.created_at)], ['İlan Tipi', i.tip], ['Kategori', i.kategori],
     ['Brüt m²', i.brut_m2 && BE.sayi(i.brut_m2) + ' m²'], ['Net m²', i.net_m2 && BE.sayi(i.net_m2) + ' m²'],
-    ['Oda Sayısı', i.oda_sayisi], ['Banyo Sayısı', i.banyo_sayisi], ['Bina Yaşı', i.bina_yasi != null ? (i.bina_yasi === 0 ? 'Sıfır' : i.bina_yasi) : ''],
+    ['Oda Sayısı', i.oda_sayisi], ['Banyo Sayısı', i.banyo_sayisi], ['Bina Yaşı', BE.yasYazi(i.bina_yasi)],
     ['Bulunduğu Kat', i.bulundugu_kat], ['Kat Sayısı', i.kat_sayisi], ['Isıtma', i.isitma],
     ['Tapu Durumu', i.tapu_durumu], ['İmar Durumu', i.imar_durumu], ['Aidat', i.aidat ? BE.tl(i.aidat) : ''],
     ['Eşyalı', i.esyali ? 'Evet' : 'Hayır'], ['Krediye Uygun', i.krediye_uygun ? 'Evet' : 'Hayır'], ['Takas', i.takas ? 'Evet' : 'Hayır']

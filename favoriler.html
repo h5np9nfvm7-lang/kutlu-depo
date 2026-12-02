@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 <header id="site-ust"></header>
@@ -47,9 +47,9 @@
 
 <footer id="site-alt"></footer>
 
-<script src="vendor/supabase.js?v=26"></script>
-<script src="js/config.js?v=26"></script>
-<script src="js/common.js?v=26"></script>
+<script src="vendor/supabase.js?v=27"></script>
+<script src="js/config.js?v=27"></script>
+<script src="js/common.js?v=27"></script>
 <script>
 (async function () {
   const { $, esc } = BE;
@@ -86,7 +86,7 @@
       ['Tip', (i) => esc(i.tip)], ['Kategori', (i) => esc(i.kategori)], ['Konum', (i) => esc(BE.konum(i))],
       ['Net / Brüt m²', (i) => `${v(i.net_m2)} / ${v(i.brut_m2)}`],
       ['m² Fiyatı', (i) => (i.fiyat && (i.net_m2 || i.brut_m2)) ? BE.tl(i.fiyat / (i.net_m2 || i.brut_m2)) : '-'],
-      ['Oda', (i) => esc(v(i.oda_sayisi))], ['Banyo', (i) => v(i.banyo_sayisi)], ['Bina Yaşı', (i) => v(i.bina_yasi)],
+      ['Oda', (i) => esc(v(i.oda_sayisi))], ['Banyo', (i) => v(i.banyo_sayisi)], ['Bina Yaşı', (i) => esc(BE.yasYazi(i.bina_yasi) || '-')],
       ['Kat', (i) => `${esc(v(i.bulundugu_kat))} / ${v(i.kat_sayisi)}`], ['Isıtma', (i) => esc(v(i.isitma))],
       ['Aidat', (i) => i.aidat ? BE.tl(i.aidat) : '-'],
       ['Eşyalı', (i) => e(i.esyali)], ['Balkon', (i) => e(i.balkon)], ['Asansör', (i) => e(i.asansor)],

@@ -97,7 +97,7 @@
         const ok = durum.oda.some((o) => o === '5+' ? odaNo(i.oda_sayisi) >= 5 : i.oda_sayisi === o);
         if (!ok) return false;
       }
-      if (ymin !== null && !(i.bina_yasi != null &&i.bina_yasi >= ymin && i.bina_yasi <= ymax)) return false;
+      if (ymin !== null) { const r = BE.yasAralik(i.bina_yasi); if (!r || r[1] < ymin || r[0] > ymax) return false; }
       for (const b of BAYRAKLAR) if (durum[b] && !i[b]) return false;
       if (q) {
         const metin = kucukHarf([i.baslik, i.aciklama, i.kategori, i.ilce, i.mahalle, i.oda_sayisi, i.id, (i.ozellikler || []).join(' ')].join(' '));

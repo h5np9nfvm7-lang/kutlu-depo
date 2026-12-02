@@ -457,8 +457,8 @@
 
   /* ---------- İlan formu ---------- */
   const form = $('#ilan-form');
-  const METIN = ['durum', 'baslik', 'kategori', 'il', 'ilce', 'mahalle', 'oda_sayisi', 'bulundugu_kat', 'isitma', 'tapu_durumu', 'imar_durumu', 'aciklama'];
-  const TAMSAYI = ['brut_m2', 'net_m2', 'banyo_sayisi', 'bina_yasi', 'kat_sayisi'];
+  const METIN = ['durum', 'bina_yasi', 'baslik', 'kategori', 'il', 'ilce', 'mahalle', 'oda_sayisi', 'bulundugu_kat', 'isitma', 'tapu_durumu', 'imar_durumu', 'aciklama'];
+  const TAMSAYI = ['brut_m2', 'net_m2', 'banyo_sayisi', 'kat_sayisi'];
   const PARA = ['fiyat', 'aidat'];
   const BAYRAK = ['esyali', 'balkon', 'asansor', 'otopark', 'site_icinde', 'krediye_uygun', 'takas', 'yayinda', 'one_cikan'];
   PARA.forEach((n) => H.bicimle(form[n]));
@@ -476,6 +476,11 @@
     tipAyarla(i ? i.tip : 'Satılık');
     METIN.forEach((n) => { form[n].value = i ? (i[n] ?? '') : (n === 'il' ? 'Osmaniye' : n === 'kategori' ? 'Daire' : n === 'durum' ? 'Aktif' : ''); });
     TAMSAYI.forEach((n) => { form[n].value = i && i[n] != null ? i[n] : ''; });
+    // Eski kayıtlarda tek sayı (ör. 7) olabilir: uygun aralığa yerleştir
+    if (i && i.bina_yasi != null && !BE.BINA_YASLARI.includes(String(i.bina_yasi))) {
+      const a = BE.yasAralik(i.bina_yasi);
+      form.bina_yasi.value = a ? (BE.BINA_YASLARI.find((x) => { const r = BE.yasAralik(x); return a[0] >= r[0] && a[0] <= r[1]; }) || '') : '';
+    }
     PARA.forEach((n) => { form[n].value = i && i[n] != null ? BE.sayi(i[n]) : ''; });
     BAYRAK.forEach((n) => { form[n].checked = i ? !!i[n] : n === 'yayinda'; });
     form.video_url.value = (i && i.video_url) || '';

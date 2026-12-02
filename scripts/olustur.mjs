@@ -16,7 +16,7 @@ const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://bizimemlak.biz';
 const SUPABASE_URL = 'https://zcfdiskphrmwdxqnexio.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_085SzLY-pef-AHq6-qnBbQ_9MKLb2Mb';
-const SURUM = 'v=26';
+const SURUM = 'v=27';
 
 /* ---------- Arama sayfaları ---------- */
 const SAYFALAR = [
@@ -140,7 +140,7 @@ for (const oda of ['1+1', '2+1', '3+1', '4+1']) {
 SAYFALAR.push(
   {
     dosya: 'osmaniye-sifir-daire', tip: 'Satılık', kategoriler: ['Daire'], ek: true,
-    filtre: (i) => i.tip === 'Satılık' && i.kategori === 'Daire' && Number(i.bina_yasi) === 0 && i.bina_yasi !== null && i.bina_yasi !== '',
+    filtre: (i) => i.tip === 'Satılık' && i.kategori === 'Daire' && String(i.bina_yasi ?? '').trim() === '0',
     baslik: 'Osmaniye Sıfır Satılık Daire İlanları', kisa: 'Osmaniye sıfır daire',
     giris: 'Osmaniye\'de yeni yapılmış, hiç oturulmamış sıfır satılık daire ilanlarımız aşağıda. Yeni binaların iskan, deprem yönetmeliği ve tapu durumu hakkında size ayrıntılı bilgi veriyoruz.',
     sss: [
@@ -288,7 +288,7 @@ function ilanSayfasi(i, ayar) {
   const satir = [
     ['İlan No', '#' + i.id], ['Yetki Belge No', i.yetki_no], ['İlan Tipi', i.tip], ['Kategori', i.kategori], ['Fiyat', fiyat(i)],
     ['Konum', konum(i)], ['Brüt m²', i.brut_m2], ['Net m²', i.net_m2], ['Oda Sayısı', i.oda_sayisi],
-    ['Banyo Sayısı', i.banyo_sayisi], ['Bina Yaşı', i.bina_yasi], ['Bulunduğu Kat', i.bulundugu_kat],
+    ['Banyo Sayısı', i.banyo_sayisi], ['Bina Yaşı', (() => { const s = String(i.bina_yasi ?? '').trim(); return !s ? '' : s === '0' ? 'Sıfır Bina' : /-/.test(s) ? s + ' arası' : s; })()], ['Bulunduğu Kat', i.bulundugu_kat],
     ['Kat Sayısı', i.kat_sayisi], ['Isıtma', i.isitma], ['Tapu Durumu', i.tapu_durumu], ['İmar Durumu', i.imar_durumu],
     ['Aidat', i.aidat ? tl(i.aidat) : ''], ['Eşyalı', i.esyali ? 'Evet' : ''], ['Krediye Uygun', i.krediye_uygun ? 'Evet' : ''],
     ['Balkon', i.balkon ? 'Var' : ''], ['Asansör', i.asansor ? 'Var' : ''], ['Otopark', i.otopark ? 'Var' : ''], ['Site İçinde', i.site_icinde ? 'Evet' : '']

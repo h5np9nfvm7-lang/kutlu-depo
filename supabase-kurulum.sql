@@ -60,7 +60,7 @@ create table if not exists public.ilanlar (
   net_m2        integer,
   oda_sayisi    text,
   banyo_sayisi  integer,
-  bina_yasi     integer,
+  bina_yasi     text,   -- sahibinden gibi aralık: '0'..'4', '5-10', '11-15', '16-20', '21-25', '26-30', '31 ve üzeri'
   bulundugu_kat text,
   kat_sayisi    integer,
   isitma        text,
@@ -349,3 +349,20 @@ alter table public.ilanlar add constraint ilanlar_danisman_id_uzunluk check (dan
 alter table public.ilanlar add column if not exists sahibinden_url text;
 alter table public.ilanlar drop constraint if exists ilanlar_sahibinden_url_https;
 alter table public.ilanlar add constraint ilanlar_sahibinden_url_https check (sahibinden_url is null or (sahibinden_url ~* '^https://([a-z0-9-]+[.])*sahibinden[.]com(/|$)' and char_length(sahibinden_url) <= 500));
+
+-- ===========================================================
+-- Bina yaşı aralıklı (sahibinden gibi). Eski tek sayılar uygun aralığa çevrilir.
+-- ===========================================================
+do $$ begin
+  if (select data_type from information_schema.columns where table_schema='public' and table_name='ilanlar' and column_name='bina_yasi') <> 'text' then
+    alter table public.ilanlar alter column bina_yasi type text using (case
+      when bina_yasi is null then null when bina_yasi <= 4 then bina_yasi::text
+      when bina_yasi <= 10 then '5-10' when bina_yasi <= 15 then '11-15' when bina_yasi <= 20 then '16-20'
+      when bina_yasi <= 25 then '21-25' when bina_yasi <= 30 then '26-30' else '31 ve üzeri' end);
+  end if;
+end $$;
+update public.ilanlar set bina_yasi = (case when bina_yasi::int <= 4 then bina_yasi when bina_yasi::int <= 10 then '5-10'
+  when bina_yasi::int <= 15 then '11-15' when bina_yasi::int <= 20 then '16-20' when bina_yasi::int <= 25 then '21-25'
+  when bina_yasi::int <= 30 then '26-30' else '31 ve üzeri' end) where bina_yasi ~ '^[0-9]+$';
+alter table public.ilanlar drop constraint if exists ilanlar_bina_yasi_aralik;
+alter table public.ilanlar add constraint ilanlar_bina_yasi_aralik check (bina_yasi is null or bina_yasi in ('0','1','2','3','4','5-10','11-15','16-20','21-25','26-30','31 ve üzeri'));
